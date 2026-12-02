@@ -1,0 +1,13 @@
+<!-- @dsCard group="Forms" height=170 subtitle="Single value with live readout" -->
+<style>body{margin:0;background:var(--background)}.demo{padding:24px;display:flex;flex-direction:column;gap:16px}.row{display:flex;flex-wrap:wrap;align-items:center;gap:12px}.sub{font-size:12px;font-weight:500;letter-spacing:.5px;color:var(--subtle-foreground)}</style>
+<div class="{{prefix}}-root demo" style="max-width:340px">
+  <div class="{{prefix}}-meter" style="gap:8px"><div class="{{prefix}}-meter__label"><label for="r1">Team size</label><output for="r1">14</output></div><input class="{{prefix}}-slider" id="r1" type="range" min="1" max="22" value="14"></div>
+  <div class="{{prefix}}-meter" style="gap:8px"><div class="{{prefix}}-meter__label"><label for="r2">Budget</label><output for="r2">£28k</output></div><input class="{{prefix}}-slider" id="r2" type="range" min="10" max="100" value="28" data-format="£{}k"></div>
+</div>
+<script>
+  for (const r of document.querySelectorAll('.{{prefix}}-slider')) {
+    const out = document.querySelector('output[for="' + r.id + '"]');
+    const sync = () => { r.style.setProperty('--value', (r.value - r.min) / (r.max - r.min) * 100 + '%'); out.textContent = (r.dataset.format || '{}').replace('{}', r.value); };
+    r.addEventListener('input', sync); sync();
+  }
+</script>

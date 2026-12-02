@@ -1,0 +1,8 @@
+<!-- @dsCard group="Forms" height=180 subtitle="Off, on, disabled" -->
+<style>body{margin:0;background:var(--background)}.demo{padding:24px;display:flex;flex-direction:column;gap:16px}.row{display:flex;flex-wrap:wrap;align-items:center;gap:12px}.sub{font-size:12px;font-weight:500;letter-spacing:.5px;color:var(--subtle-foreground)}</style>
+<div class="{{prefix}}-root demo" style="gap:14px">
+  <label class="{{prefix}}-check {{prefix}}-check--switch"><input class="{{prefix}}-switch" type="checkbox" role="switch">Off</label>
+  <label class="{{prefix}}-check {{prefix}}-check--switch"><input class="{{prefix}}-switch" type="checkbox" role="switch" checked>On</label>
+  <label class="{{prefix}}-check {{prefix}}-check--switch"><input class="{{prefix}}-switch" type="checkbox" role="switch" disabled>Disabled</label>
+  <label class="{{prefix}}-check {{prefix}}-check--switch"><input class="{{prefix}}-switch" type="checkbox" role="switch" checked disabled>Disabled on</label>
+</div>

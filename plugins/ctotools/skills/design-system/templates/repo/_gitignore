@@ -1,0 +1,12 @@
+.claude/worktrees/
+.env*
+!.env.example
+node_modules/
+.DS_Store
+.vercel
+.venv/
+
+# The site, built by scripts/build.mjs
+dist/
+# The npm package, built by scripts/build-package.mjs
+package/

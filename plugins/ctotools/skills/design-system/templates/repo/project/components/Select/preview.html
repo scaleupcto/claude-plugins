@@ -1,0 +1,27 @@
+<!-- @dsCard group="Forms" height=330 subtitle="Native select and custom trigger" -->
+<style>body{margin:0;background:var(--background)}.demo{padding:24px;display:flex;flex-direction:column;gap:16px}.row{display:flex;flex-wrap:wrap;align-items:center;gap:12px}.sub{font-size:12px;font-weight:500;letter-spacing:.5px;color:var(--subtle-foreground)}</style><style>.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}</style>
+<div class="{{prefix}}-root demo">
+  <div class="grid">
+    <div class="{{prefix}}-field"><label class="{{prefix}}-label" for="s1">Project type</label><select class="{{prefix}}-select" id="s1"><option>Website rebuild</option><option>Mobile app</option><option>Internal tool</option></select><p class="{{prefix}}-help" style="margin:0">Native select.</p></div>
+    <div class="{{prefix}}-field"><label class="{{prefix}}-label" for="s2">Team</label><select class="{{prefix}}-select" id="s2" required><option value="" selected disabled>Select a team…</option><option>Platform</option><option>Product</option></select><p class="{{prefix}}-help" style="margin:0">Empty, with placeholder.</p></div>
+    <div class="{{prefix}}-field"><span class="{{prefix}}-label" id="s3l">Delivery cadence</span><div class="{{prefix}}-select-wrap"><button class="{{prefix}}-select-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="s3m" aria-labelledby="s3l s3"><span id="s3">Fortnightly</span><svg aria-hidden="true" class="{{prefix}}-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></button><ul class="{{prefix}}-menu" id="s3m" role="listbox" aria-labelledby="s3l" tabindex="-1" hidden><li class="{{prefix}}-menu__item" role="option" id="s3-weekly" aria-selected="false"><svg aria-hidden="true" class="{{prefix}}-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>Weekly</li><li class="{{prefix}}-menu__item" role="option" id="s3-fortnightly" aria-selected="true"><svg aria-hidden="true" class="{{prefix}}-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>Fortnightly</li><li class="{{prefix}}-menu__item" role="option" id="s3-monthly" aria-selected="false"><svg aria-hidden="true" class="{{prefix}}-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>Monthly</li><li class="{{prefix}}-menu__item" role="option" id="s3-quarterly" aria-selected="false"><svg aria-hidden="true" class="{{prefix}}-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>Quarterly</li></ul></div><p class="{{prefix}}-help" style="margin:0">Custom trigger; chevron rotates on open.</p></div>
+  </div>
+</div>
+<script>
+  const wrap = document.querySelector('.{{prefix}}-select-wrap'), trigger = wrap.querySelector('.{{prefix}}-select-trigger'), menu = wrap.querySelector('.{{prefix}}-menu'), value = trigger.querySelector('span');
+  const items = [...menu.querySelectorAll('[role="option"]')];
+  let active = 0;
+  const highlight = (i) => { active = (i + items.length) % items.length; items.forEach((o, j) => o.toggleAttribute('data-highlighted', j === active)); menu.setAttribute('aria-activedescendant', items[active].id); };
+  const open = () => { menu.hidden = false; trigger.setAttribute('aria-expanded', 'true'); highlight(items.findIndex((o) => o.getAttribute('aria-selected') === 'true')); menu.focus(); };
+  const close = () => { menu.hidden = true; trigger.setAttribute('aria-expanded', 'false'); trigger.focus(); };
+  const choose = (o) => { items.forEach((x) => x.setAttribute('aria-selected', x === o)); value.textContent = o.textContent; close(); };
+  trigger.addEventListener('click', () => (menu.hidden ? open() : close()));
+  trigger.addEventListener('keydown', (e) => { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); open(); } });
+  items.forEach((o, i) => { o.addEventListener('click', () => choose(o)); o.addEventListener('mousemove', () => highlight(i)); });
+  menu.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown') highlight(active + 1); else if (e.key === 'ArrowUp') highlight(active - 1);
+    else if (e.key === 'Enter' || e.key === ' ') choose(items[active]); else if (e.key === 'Escape' || e.key === 'Tab') close(); else return;
+    e.preventDefault();
+  });
+  document.addEventListener('pointerdown', (e) => { if (!menu.hidden && !wrap.contains(e.target)) close(); });
+</script>

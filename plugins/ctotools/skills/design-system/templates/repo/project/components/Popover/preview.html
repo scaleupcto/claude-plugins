@@ -1,0 +1,8 @@
+<!-- @dsCard group="Overlays" height=180 subtitle="Rich content anchored to a trigger" -->
+<style>body{margin:0;background:var(--background)}.demo{padding:24px;display:flex;flex-direction:column;gap:16px}.row{display:flex;flex-wrap:wrap;align-items:center;gap:12px}.sub{font-size:12px;font-weight:500;letter-spacing:.5px;color:var(--subtle-foreground)}</style>
+<div class="{{prefix}}-root demo" style="max-width:420px">
+  <div class="{{prefix}}-popover" role="dialog" aria-labelledby="pt">
+    <div class="{{prefix}}-popover__copy"><p class="{{prefix}}-popover__title" id="pt">Share this report</p><p class="{{prefix}}-popover__description">Anyone with the link can view it in read-only mode.</p></div>
+    <div class="{{prefix}}-popover__controls"><input class="{{prefix}}-input" value="example.com/r/9f31c" readonly aria-label="Share link"><button class="{{prefix}}-btn {{prefix}}-btn--sm">Copy</button></div>
+  </div>
+</div>

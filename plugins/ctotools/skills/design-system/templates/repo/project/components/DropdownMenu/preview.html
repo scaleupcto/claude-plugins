@@ -1,0 +1,13 @@
+<!-- @dsCard group="Overlays" height=300 subtitle="Menu with label, checked item, shortcut, separator, disabled" -->
+<style>body{margin:0;background:var(--background)}.demo{padding:24px;display:flex;flex-direction:column;gap:16px}.row{display:flex;flex-wrap:wrap;align-items:center;gap:12px}.sub{font-size:12px;font-weight:500;letter-spacing:.5px;color:var(--subtle-foreground)}</style>
+<div class="{{prefix}}-root demo" style="max-width:340px">
+  <ul class="{{prefix}}-menu" role="menu" aria-label="Cadence">
+    <li class="{{prefix}}-menu__label" role="presentation">Cadence</li>
+    <li class="{{prefix}}-menu__item" role="menuitemradio" aria-checked="false">Weekly</li>
+    <li class="{{prefix}}-menu__item" role="menuitemradio" aria-checked="true"><svg aria-hidden="true" class="{{prefix}}-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>Fortnightly<span class="{{prefix}}-menu__shortcut">⌘F</span></li>
+    <li class="{{prefix}}-menu__item" role="menuitemradio" aria-checked="false" data-highlighted>Monthly<span class="{{prefix}}-menu__shortcut">⌘M</span></li>
+    <li role="separator"><hr class="{{prefix}}-menu__separator"></li>
+    <li class="{{prefix}}-menu__item" role="menuitem">Custom schedule…</li>
+    <li class="{{prefix}}-menu__item" role="menuitem" aria-disabled="true">Archive cadence</li>
+  </ul>
+</div>
