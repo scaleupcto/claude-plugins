@@ -133,6 +133,14 @@ h3 { font-size: 17px; font-weight: 600; color: var(--ink); }
 .feature__video figcaption { font-size: 13px; color: var(--muted); }
 .video { position: relative; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; border: 1px solid var(--cloud); background: var(--ink); }
 .video iframe, .video img { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; }
+/* A screenshot in a browser window, where a skill has no video. */
+.browser { border-radius: 12px; overflow: hidden; border: 1px solid var(--cloud); background: var(--paper); box-shadow: var(--shadow-overlay); }
+.browser__bar { display: flex; align-items: center; gap: 14px; height: 38px; padding: 0 14px; background: var(--fog); border-bottom: 1px solid var(--cloud); }
+.browser__dots { display: flex; gap: 6px; flex: none; }
+.browser__dots span { width: 10px; height: 10px; border-radius: 50%; background: var(--mist); }
+.browser__url { flex: 1; min-width: 0; display: flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px; border-radius: 6px; background: var(--paper); border: 1px solid var(--cloud); font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.browser__url .icon { width: 12px; height: 12px; flex: none; }
+.browser img { display: block; width: 100%; height: auto; }
 @media (max-width: 600px) { .feature { gap: 28px; } .feature__copy, .feature__video { flex-basis: 100%; } }
 
 /* Bands and sections */
