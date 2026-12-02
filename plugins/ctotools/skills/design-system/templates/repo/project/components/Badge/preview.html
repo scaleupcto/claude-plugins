@@ -1,0 +1,18 @@
+<!-- @dsCard group="Data display" height=150 subtitle="Variants and status badges" -->
+<style>body{margin:0;background:var(--background)}.demo{padding:24px;display:flex;flex-direction:column;gap:16px}.row{display:flex;flex-wrap:wrap;align-items:center;gap:12px}.sub{font-size:12px;font-weight:500;letter-spacing:.5px;color:var(--subtle-foreground)}</style>
+<div class="{{prefix}}-root demo">
+  <div class="row">
+    <span class="{{prefix}}-badge">Primary</span>
+    <span class="{{prefix}}-badge {{prefix}}-badge--secondary">Secondary</span>
+    <span class="{{prefix}}-badge {{prefix}}-badge--outline">Outline</span>
+    <span class="{{prefix}}-badge {{prefix}}-badge--destructive">Destructive</span>
+    <span class="{{prefix}}-badge {{prefix}}-badge--accent">Accent</span>
+  </div>
+  <div class="row">
+    <span class="{{prefix}}-badge {{prefix}}-badge--secondary"><span class="{{prefix}}-dot {{prefix}}-dot--success"></span>Active</span>
+    <span class="{{prefix}}-badge {{prefix}}-badge--secondary"><span class="{{prefix}}-dot {{prefix}}-dot--neutral"></span>Paused</span>
+    <span class="{{prefix}}-badge {{prefix}}-badge--destructive"><span class="{{prefix}}-dot"></span>Overdue</span>
+    <span class="{{prefix}}-badge {{prefix}}-badge--accent" style="padding:0 9px"><svg aria-hidden="true" class="{{prefix}}-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"></path><path d="M20 2v4"></path><path d="M22 4h-4"></path><circle cx="4" cy="20" r="2"></circle></svg>New</span>
+    <span class="{{prefix}}-badge">12</span>
+  </div>
+</div>

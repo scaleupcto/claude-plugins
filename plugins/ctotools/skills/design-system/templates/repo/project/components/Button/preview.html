@@ -1,0 +1,29 @@
+<!-- @dsCard group="Actions" height=300 subtitle="Primary, secondary, outline, ghost, link, destructive" -->
+<style>body{margin:0;background:var(--background)}.demo{padding:24px;display:flex;flex-direction:column;gap:16px}.row{display:flex;flex-wrap:wrap;align-items:center;gap:12px}.sub{font-size:12px;font-weight:500;letter-spacing:.5px;color:var(--subtle-foreground)}</style>
+<div class="{{prefix}}-root demo">
+  <div class="sub">Variants</div>
+  <div class="row">
+    <button class="{{prefix}}-btn">Primary</button>
+    <button class="{{prefix}}-btn {{prefix}}-btn--secondary">Secondary</button>
+    <button class="{{prefix}}-btn {{prefix}}-btn--outline">Outline</button>
+    <button class="{{prefix}}-btn {{prefix}}-btn--ghost">Ghost</button>
+    <a class="{{prefix}}-btn {{prefix}}-btn--link" href="#">Link</a>
+    <button class="{{prefix}}-btn {{prefix}}-btn--destructive">Delete</button>
+  </div>
+  <div class="sub">Sizes</div>
+  <div class="row">
+    <button class="{{prefix}}-btn {{prefix}}-btn--sm">Small</button>
+    <button class="{{prefix}}-btn">Default</button>
+    <button class="{{prefix}}-btn {{prefix}}-btn--lg">Large</button>
+    <button class="{{prefix}}-btn {{prefix}}-btn--icon" aria-label="Add"><svg aria-hidden="true" class="{{prefix}}-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></button>
+    <button class="{{prefix}}-btn {{prefix}}-btn--outline {{prefix}}-btn--icon" aria-label="Settings"><svg aria-hidden="true" class="{{prefix}}-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"></path><circle cx="12" cy="12" r="3"></circle></svg></button>
+  </div>
+  <div class="sub">With icon · disabled</div>
+  <div class="row">
+    <button class="{{prefix}}-btn"><svg aria-hidden="true" class="{{prefix}}-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg>Download</button>
+    <button class="{{prefix}}-btn {{prefix}}-btn--outline"><svg aria-hidden="true" class="{{prefix}}-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5H3"></path><path d="M12 19H3"></path><path d="M14 3v4"></path><path d="M16 17v4"></path><path d="M21 12h-9"></path><path d="M21 19h-5"></path><path d="M21 5h-7"></path><path d="M8 10v4"></path><path d="M8 12H3"></path></svg>Filter</button>
+    <button class="{{prefix}}-btn {{prefix}}-btn--secondary"><svg aria-hidden="true" class="{{prefix}}-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>Continue</button>
+    <button class="{{prefix}}-btn" disabled>Disabled</button>
+    <button class="{{prefix}}-btn {{prefix}}-btn--secondary" disabled>Disabled</button>
+  </div>
+</div>

@@ -1,0 +1,10 @@
+<!-- @dsCard group="Forms" height=200 subtitle="Unchecked, checked, mixed, disabled" -->
+<style>body{margin:0;background:var(--background)}.demo{padding:24px;display:flex;flex-direction:column;gap:16px}.row{display:flex;flex-wrap:wrap;align-items:center;gap:12px}.sub{font-size:12px;font-weight:500;letter-spacing:.5px;color:var(--subtle-foreground)}</style>
+<div class="{{prefix}}-root demo" style="gap:12px">
+  <label class="{{prefix}}-check"><input class="{{prefix}}-checkbox" type="checkbox">Unchecked</label>
+  <label class="{{prefix}}-check"><input class="{{prefix}}-checkbox" type="checkbox" checked>Checked</label>
+  <label class="{{prefix}}-check"><input class="{{prefix}}-checkbox" type="checkbox" id="mixed">Mixed</label>
+  <label class="{{prefix}}-check"><input class="{{prefix}}-checkbox" type="checkbox" disabled>Disabled</label>
+  <label class="{{prefix}}-check"><input class="{{prefix}}-checkbox" type="checkbox" checked disabled>Disabled on</label>
+</div>
+<script>document.getElementById('mixed').indeterminate = true;</script>

@@ -1,0 +1,53 @@
+{
+  "name": "{{package}}",
+  "version": "0.1.0",
+  "description": "The {{name}} design system: brand tokens, fifth day's theme contract, self-hosted fonts, logo and icon assets, component CSS and a Logo component.",
+  "license": "UNLICENSED",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@github.com/{{org}}/{{repo}}.git"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "main": "./package/lib/index.js",
+  "module": "./package/lib/index.js",
+  "types": "./package/lib/index.d.ts",
+  "files": [
+    "package"
+  ],
+  "exports": {
+    ".": {
+      "types": "./package/lib/index.d.ts",
+      "import": "./package/lib/index.js"
+    },
+    "./styles.css": "./package/css/{{slug}}.css",
+    "./css/*": "./package/css/*",
+    "./tokens": "./package/tokens/tokens.mjs",
+    "./tokens.json": "./package/tokens/tokens.json",
+    "./assets/*": "./package/assets/*",
+    "./fonts/*": "./package/fonts/*"
+  },
+  "sideEffects": [
+    "*.css"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:package": "node scripts/build-package.mjs",
+    "serve": "npx --yes serve@14.2.4 dist",
+    "typecheck": "tsc -p tsconfig.json",
+    "prepack": "node scripts/build-package.mjs",
+    "prepublishOnly": "node scripts/check-publish.mjs"
+  },
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.0",
+    "esbuild": "^0.28.2",
+    "marked": "15.0.12",
+    "react": "^19.3.1",
+    "typescript": "^5.9.3"
+  }
+}

@@ -1,0 +1,12 @@
+<!-- @dsCard group="Overlays" height=380 subtitle="Confirmation on the scrim" -->
+<style>body{margin:0;background:var(--background)}.{{prefix}}-scrim{min-height:380px}</style>
+<div class="{{prefix}}-root {{prefix}}-scrim">
+  <div class="{{prefix}}-dialog" role="dialog" aria-modal="true" aria-labelledby="dt" aria-describedby="dd">
+    <header class="{{prefix}}-dialog__header">
+      <div class="{{prefix}}-dialog__title-row"><h2 class="{{prefix}}-dialog__title" id="dt">Delete this project?</h2><button class="{{prefix}}-btn {{prefix}}-btn--ghost {{prefix}}-btn--icon-sm" aria-label="Close"><svg aria-hidden="true" class="{{prefix}}-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div>
+      <p class="{{prefix}}-dialog__description" id="dd">Access is revoked at the end of the current billing period. Your reports and handover notes stay available.</p>
+    </header>
+    <div class="{{prefix}}-dialog__body"><label class="{{prefix}}-label" for="confirm">Type ENDNOW to confirm</label><input class="{{prefix}}-input" id="confirm" placeholder="ENDNOW" autocomplete="off"></div>
+    <footer class="{{prefix}}-dialog__footer"><button class="{{prefix}}-btn {{prefix}}-btn--secondary {{prefix}}-btn--sm">Cancel</button><button class="{{prefix}}-btn {{prefix}}-btn--sm">Delete project</button></footer>
+  </div>
+</div>

@@ -1,0 +1,20 @@
+<!-- @dsCard group="Navigation" height=170 subtitle="Label over a 3px highlight indicator" -->
+<style>body{margin:0;background:var(--background)}.demo{padding:24px;display:flex;flex-direction:column;gap:16px}.row{display:flex;flex-wrap:wrap;align-items:center;gap:12px}.sub{font-size:12px;font-weight:500;letter-spacing:.5px;color:var(--subtle-foreground)}</style>
+<div class="{{prefix}}-root demo" style="gap:0">
+  <div class="{{prefix}}-tabs__list" role="tablist">
+    <button class="{{prefix}}-tab" role="tab" aria-selected="true" aria-controls="p1">Overview</button>
+    <button class="{{prefix}}-tab" role="tab" aria-selected="false">Engineering</button>
+    <button class="{{prefix}}-tab" role="tab" aria-selected="false">Delivery</button>
+    <button class="{{prefix}}-tab" role="tab" aria-selected="false" disabled>Billing</button>
+  </div>
+  <div class="{{prefix}}-tabs__panel" role="tabpanel" id="p1">
+    <h3 class="{{prefix}}-tabs__title">Overview</h3>
+    <p>The active tab carries a heading-colour label over a 3px highlight indicator. Inactive tabs sit in the muted colour and the bar rests on a border rule.</p>
+  </div>
+</div>
+<script>
+  for (const t of document.querySelectorAll('.{{prefix}}-tab:not(:disabled)')) t.addEventListener('click', () => {
+    for (const o of document.querySelectorAll('.{{prefix}}-tab')) o.setAttribute('aria-selected', o === t);
+    document.querySelector('.{{prefix}}-tabs__title').textContent = t.textContent;
+  });
+</script>

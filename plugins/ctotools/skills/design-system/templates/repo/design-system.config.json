@@ -1,0 +1,22 @@
+{
+  "name": "{{name}}",
+  "slug": "{{slug}}",
+  "prefix": "{{prefix}}",
+  "package": "{{package}}",
+  "description": "{{description}}",
+  "googleFontsUrl": null,
+  "fifthday": {
+    "fonts": { "display": "sans", "body": "sans" },
+    "type": {
+      "display": { "style": "{{fill in}}", "lineHeight": 1.1 },
+      "h1": { "style": "{{fill in}}", "lineHeight": 1.15 },
+      "h2": { "style": "{{fill in}}", "lineHeight": 1.3 },
+      "h3": { "style": "{{fill in}}", "lineHeight": 1.35 },
+      "body-lg": { "style": "{{fill in}}" },
+      "body": { "style": "{{fill in}}" },
+      "label": { "style": "{{fill in}}", "lineHeight": 1.4 },
+      "caption": { "style": "{{fill in}}" }
+    },
+    "narrow": {}
+  }
+}

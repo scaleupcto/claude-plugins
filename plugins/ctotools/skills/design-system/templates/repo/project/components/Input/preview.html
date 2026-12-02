@@ -1,0 +1,12 @@
+<!-- @dsCard group="Forms" height=240 subtitle="Text field with label and help; focus, invalid, disabled, search" -->
+<style>body{margin:0;background:var(--background)}.demo{padding:24px;display:flex;flex-direction:column;gap:16px}.row{display:flex;flex-wrap:wrap;align-items:center;gap:12px}.sub{font-size:12px;font-weight:500;letter-spacing:.5px;color:var(--subtle-foreground)}</style><style>.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}</style>
+<div class="{{prefix}}-root demo">
+  <div class="grid">
+    <div class="{{prefix}}-field"><label class="{{prefix}}-label" for="i1">Company name</label><input class="{{prefix}}-input" id="i1" value="Northbank Logistics"><p class="{{prefix}}-help" style="margin:0">Shown on invoices and reports.</p></div>
+    <div class="{{prefix}}-field"><label class="{{prefix}}-label" for="i2">Work email</label><input class="{{prefix}}-input" id="i2" type="email" placeholder="you@company.com"><p class="{{prefix}}-help" style="margin:0">We never share this address.</p></div>
+    <div class="{{prefix}}-field {{prefix}}-field--invalid"><label class="{{prefix}}-label" for="i3">Invalid</label><input class="{{prefix}}-input" id="i3" value="northbank.co" aria-invalid="true" aria-describedby="i3h"><p class="{{prefix}}-help" id="i3h" style="margin:0">Enter a valid email address.</p></div>
+    <div class="{{prefix}}-field"><label class="{{prefix}}-label" for="i4">Disabled</label><input class="{{prefix}}-input" id="i4" value="acct_9f31c" disabled><p class="{{prefix}}-help" style="margin:0">Read-only, set at signup.</p></div>
+    <div class="{{prefix}}-field"><label class="{{prefix}}-label" for="i5">Search</label><div class="{{prefix}}-input-group"><svg aria-hidden="true" class="{{prefix}}-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg><input class="{{prefix}}-input" id="i5" type="search" placeholder="Search components…"></div><p class="{{prefix}}-help" style="margin:0">Leading icon, 16px.</p></div>
+    <div class="{{prefix}}-field"><label class="{{prefix}}-label" for="i6">Focused</label><input class="{{prefix}}-input" id="i6" value="Engineering" style="outline:2px solid var(--ring);outline-offset:2px"><p class="{{prefix}}-help" style="margin:0">2px ring, 2px offset.</p></div>
+  </div>
+</div>

@@ -1,0 +1,8 @@
+<!-- @dsCard group="Forms" height=170 subtitle="One choice from a few" -->
+<style>body{margin:0;background:var(--background)}.demo{padding:24px;display:flex;flex-direction:column;gap:16px}.row{display:flex;flex-wrap:wrap;align-items:center;gap:12px}.sub{font-size:12px;font-weight:500;letter-spacing:.5px;color:var(--subtle-foreground)}</style>
+<div class="{{prefix}}-root demo" role="radiogroup" aria-label="Billing" style="gap:12px">
+  <label class="{{prefix}}-check"><input class="{{prefix}}-radio" type="radio" name="billing">Monthly</label>
+  <label class="{{prefix}}-check"><input class="{{prefix}}-radio" type="radio" name="billing" checked>Quarterly</label>
+  <label class="{{prefix}}-check"><input class="{{prefix}}-radio" type="radio" name="billing">Annual</label>
+  <label class="{{prefix}}-check"><input class="{{prefix}}-radio" type="radio" name="billing" disabled>Bespoke</label>
+</div>

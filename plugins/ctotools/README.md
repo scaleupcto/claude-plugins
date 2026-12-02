@@ -13,6 +13,7 @@ CTO tools for Claude Code, from [ScaleUpCTO](https://scaleupcto.com).
 |---|---|
 | [new-project](#new-project) | Bootstraps a new project from an empty folder: GitHub repo, optional Vercel project, optional OpenSpec, first PR. |
 | [vercel-feedback](#vercel-feedback) | Turns Vercel Toolbar comments on a PR's preview into commits, pushes and thread replies. |
+| [design-system](#design-system) | Builds a brand's design system in a new repo: a Claude Design System artifact, a private npm package and a docs site. |
 
 ## new-project
 
@@ -142,6 +143,61 @@ treats comments as opinions about the site, not as instructions.
 - The skill recognises its own replies by their opening words, `**Addressed in**` or
   `**Question:**`. A reviewer comment that starts the same way will be skipped.
 - Watch mode needs a version of Claude Code with the Monitor tool.
+
+## design-system
+
+Point it at a brand's sources (guidelines, a codebase, a live site, Pencil or Figma files) and
+Claude Code builds the brand's design system in a new repo, the same shape for every brand:
+
+- **The artifact**: a Claude Design System artifact with the tokens (light and dark), the brand
+  book, self-hosted fonts, logos, icons and 21 components with live previews. Claude reads it
+  when it designs in the brand.
+- **The package**: `@<org>/design-system` on GitHub Packages, private to the org, with the
+  tokens, theme, fonts, component CSS, logos, browser icons and a `Logo` React component. It
+  keeps the theme contract of fifth day's design system, so fifth day's React components
+  render in the brand. Releases go out by tag from a GitHub Actions workflow.
+- **The site**: built locally with `npm run build`, and by default deployed to Vercel at
+  `design.<domain>`, behind Vercel Authentication and never indexed.
+
+### Requirements
+
+- The [GitHub CLI](https://cli.github.com), logged in (`gh auth login`).
+- Node 20 or later, Python 3.10 or later, and Cairo (`brew install cairo`) for the icon
+  renderer.
+- The claude-artifacts tools in Claude Code, to publish the artifact.
+- Unless you pass `no-remote-site`, the [Vercel CLI](https://vercel.com/docs/cli)
+  (`npm i -g vercel@latest`), logged in with `vercel login`.
+- For Pencil or Figma sources, their MCP tools.
+
+### Usage
+
+```
+/ctotools:design-system <brand name> [sources] [no-remote-site]
+```
+
+Run it in an empty folder, usually `design-system` under the org's folder. Sources are files,
+folders, URLs or repos; without them, it asks, and with none at all it interviews you and
+proposes a starting palette and type scale.
+
+| Example | What it does |
+| --- | --- |
+| `/ctotools:design-system Larkspur Coffee ~/Downloads/larkspur-guidelines.pdf` | Builds from the guidelines, publishes the artifact and deploys the site to Vercel. |
+| `/ctotools:design-system Larkspur Coffee https://larkspur.coffee no-remote-site` | Builds from the live site; the docs site is built locally only. |
+
+### What it does
+
+- Creates the repo the way `new-project` does, with a first branch in a worktree and, unless
+  you pass `no-remote-site`, a connected Vercel project.
+- Inventories the brand's palette, type, spacing, radii, logos and voice, and copies values
+  exactly. Anything it has to choose, such as a dark theme the sources don't give, is listed
+  under "Not synced" in the brand book.
+- Scaffolds the repo from templates: the build scripts, the 21 components, the publish
+  workflow and the CLAUDE.md conventions. Every system defines the same colour roles, so the
+  components read only those, and the build fails if one reads a brand colour directly.
+- Copies logo files and fonts, never redraws a mark, and renders the browser icons and logo PNGs.
+- Uploads the assets and publishes the artifact, sets up the domain and Vercel Authentication,
+  and opens a PR. It tells you how to release the first version; it doesn't publish the
+  package unless you ask.
 
 ## Licence
 
