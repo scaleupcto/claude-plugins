@@ -121,7 +121,7 @@
           <li class="card">
             <span class="num num--fill">3</span>
             <h3>The first PR sets the rules</h3>
-            <p>From a worktree, it writes README.md, CLAUDE.md and .gitignore, sets up OpenSpec if you asked for it, and opens a PR. CLAUDE.md tells Claude how to work in the project from then on.</p>
+            <p>From a worktree, it writes README.md, CLAUDE.md, .gitignore and, with Vercel, a vercel.json, sets up OpenSpec if you asked for it, and opens a PR. CLAUDE.md tells Claude how to work in the project from then on.</p>
           </li>
         </ol>
 
@@ -157,6 +157,7 @@
                     <tr><td>Branches</td><td>Prefixed with your GitHub username, like <code>chris/some-feature</code>.</td></tr>
                     <tr><td>Commits</td><td>Conventional Commits: <code>type(scope): summary</code>.</td></tr>
                     <tr><td>Pull requests</td><td>Each piece of work goes up as a PR to <code>main</code>.</td></tr>
+                    <tr><td>Docs-only changes</td><td>Changes to Markdown, <code>docs/</code>, <code>openspec/</code> or <code>.claude/</code> alone don't trigger CI or Vercel builds.</td></tr>
                     <tr><td>Merging</td><td>Squash merge, then remove the worktree and delete the branch locally and on GitHub.</td></tr>
                   </tbody>
                 </table>

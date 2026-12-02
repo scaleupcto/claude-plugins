@@ -100,6 +100,12 @@ username:
   type one of `feat`, `fix`, `docs`, `chore`, `refactor`, `test`, `ci`, `build`, `perf`
   or `style`.
 - **Pull requests**: each piece of work goes up as a PR to `main`.
+- **Docs-only changes**: changes that touch only Markdown (`**/*.md`), `docs/`,
+  `openspec/`, `.claude/` or `LICENSE` don't trigger CI or Vercel builds. With Vercel,
+  `vercel.json`'s `ignoreCommand` skips those builds. Every GitHub Actions workflow that
+  runs on `push` or `pull_request` lists the same paths under `paths-ignore`. If a workflow's check becomes a required status check, skip its jobs
+  with a path filter instead, since a workflow that never runs leaves a required check
+  pending. Keep the list in step in `vercel.json`, the workflows and this rule.
 - **Merging**: when the user asks you to merge a PR, run these from the main checkout:
   1. `gh pr merge <number> --squash`. Don't pass `--delete-branch`: it fails while a
      worktree still has the branch checked out.
@@ -124,27 +130,49 @@ start a non-trivial change with `/opsx:new` (or `/opsx:ff` to draft every artifa
 once), implement it with `/opsx:apply`, and archive it with `/opsx:archive` once it's
 merged, in the same worktree and PR as the code. Mention OpenSpec in README.md too.
 
+**(Vercel) vercel.json**: an `ignoreCommand` that skips the build when nothing but docs
+has changed since the branch's last successful deployment. Vercel skips the build when the
+command exits 0:
+
+```json
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "ignoreCommand": "[ -n \"$VERCEL_GIT_PREVIOUS_SHA\" ] && git diff --quiet \"$VERCEL_GIT_PREVIOUS_SHA\" HEAD -- . ':(exclude,glob)**/*.md' ':(exclude)docs/' ':(exclude)openspec/' ':(exclude).claude/' ':(exclude)LICENSE'"
+}
+```
+
+Compare against `VERCEL_GIT_PREVIOUS_SHA`, not `HEAD^`: with `HEAD^`, pushing a code
+commit and a docs commit together would skip the code. It errs towards building: a
+branch's first deployment (the variable is empty) or a previous commit outside Vercel's
+shallow clone makes the command fail, so Vercel builds. It covers previews and production
+alike, so merging a docs-only PR doesn't deploy either. If the project later builds from
+Markdown, such as a docs site, take those paths out of the list.
+
+There's no CI yet, so don't add a workflow. The docs-only rule in CLAUDE.md makes sure
+the first one ignores docs-only changes.
+
 **.gitignore**: at least `.claude/worktrees/`, `.env*` (with `!.env.example`),
 `node_modules/` and `.DS_Store`, plus `.vercel` with Vercel.
 
 ## 6. Commit, push and raise the PR
 
 ```bash
-git add README.md CLAUDE.md .gitignore   # (OpenSpec) plus openspec/ and .claude/
+git add README.md CLAUDE.md .gitignore   # (Vercel) plus vercel.json; (OpenSpec) plus openspec/ and .claude/
 git commit -m "docs: add README and CLAUDE.md with working conventions"
 git push -u origin <username>/initial-docs
 gh pr create --base main --title "docs: add README and CLAUDE.md with working conventions" --body "..."
 ```
 
-With OpenSpec, use `chore: set up OpenSpec, README and CLAUDE.md` as the commit message
-and PR title, and make sure `.claude/worktrees/` isn't staged. Follow any commit and PR
-attribution rules in effect. With Vercel, make sure the
+With Vercel, use `chore: add README, CLAUDE.md and vercel.json` as the commit message and
+PR title, since vercel.json isn't docs. With OpenSpec, use
+`chore: set up OpenSpec, README and CLAUDE.md`, and make sure `.claude/worktrees/` isn't
+staged. Follow any commit and PR attribution rules in effect. With Vercel, make sure the
 `vercel link` output (`.vercel/`, `.env.local`) isn't committed.
 
 ## 7. Report
 
 Give the user the GitHub repo URL and the PR URL, and with Vercel, the Vercel project. Say
 plainly about anything that needs them, such as granting the Vercel GitHub app access.
-Without Vercel, say how to add it later: run step 4's commands from the main checkout,
-then add the project to README.md and CLAUDE.md. Without OpenSpec, say they can add it
+Without Vercel, say how to add it later: run step 4's commands from a worktree, add the
+vercel.json from step 5, and add the project to README.md and CLAUDE.md. Without OpenSpec, say they can add it
 later with `openspec init --tools claude` in a worktree.

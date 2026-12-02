@@ -60,10 +60,14 @@ whether you want OpenSpec.
   GitHub app can't see the new repo, it gives you the link to grant access.
 - With OpenSpec, runs `openspec init --tools claude`, which adds `openspec/` and the
   OpenSpec skills and `/opsx:*` commands under `.claude/`.
-- Writes README.md, CLAUDE.md and .gitignore, then raises the first PR.
+- Writes README.md, CLAUDE.md and .gitignore, plus a vercel.json with Vercel, then raises
+  the first PR.
 
 The CLAUDE.md it writes tells Claude how to work in the project from then on: worktrees,
-branch names, Conventional Commits, a PR for every change, and how to merge. With
+branch names, Conventional Commits, a PR for every change, and how to merge. It also says
+that docs-only changes (Markdown, `docs/`, `openspec/`, `.claude/`, `LICENSE`) don't
+trigger CI or Vercel builds: the vercel.json skips those builds, and any CI workflow
+added later ignores those paths. With
 OpenSpec, it also says to start non-trivial changes as an OpenSpec change (`/opsx:new`)
 and archive it in the same PR.
 
